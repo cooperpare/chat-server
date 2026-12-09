@@ -103,9 +103,9 @@ The client uses HTML for structure, CSS for styling, and JavaScript for handling
 
 ## Limitations and Troubleshooting
 
-- The supplied configuration is intended for local use on one Windows computer. Multiple browser tabs can act as separate clients. Remote computers require additional network configuration.
+- The supplied configuration is intended for local use on one Windows computer. Multiple browser tabs can act as separate clients.
 - User sessions, rooms, and message history are stored in memory and are lost when the server stops. There are no required data files.
-- Usernames are session-based, not authenticated accounts. TLS is disabled. This is a classroom demonstration, not a production-ready public chat service.
+- Usernames are session-based and do not require authentication. TLS encryption is disabled as the application is intended for local use.
 - If the compiler is not found, verify that MSYS2 was installed at `C:\msys64` and that the UCRT64 packages were installed.
 - If a build fails after moving the project, delete its generated `build/` directory and run `build.bat` again.
 - If the server cannot start, ensure another process is not already using port 8080.
