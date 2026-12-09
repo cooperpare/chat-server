@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Server</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <section id="login" class="login-card">
+        <h1>Chat Server</h1>
+        <p id="status" class="muted">Connecting to server...</p>
+        <form id="usernameForm">
+            <input id="usernameInput" placeholder="Enter username" maxlength="24" required aria-label="Username" autocomplete="off">
+            <button id="usernameButton" type="submit" disabled>Continue</button>
+        </form>
+        <p id="response" class="notice" role="status"></p>
+    </section>
+
+    <main id="chat" hidden>
+        <header>
+            <h1>Chat Server</h1>
+            <div class="account"><span id="connectionStatus"></span><strong id="displayName"></strong></div>
+        </header>
+        <div class="layout">
+            <aside class="sidebar rooms">
+                <h2>Rooms</h2>
+                <ul id="roomList"></ul>
+                <form id="roomForm">
+                    <input id="roomInput" placeholder="New room" maxlength="24" required aria-label="New room name" autocomplete="off">
+                    <button id="createButton" type="submit">Create</button>
+                </form>
+            </aside>
+            <section class="conversation">
+                <h2 id="roomTitle">Select a room</h2>
+                <div id="messages" role="log" aria-label="Chat messages" aria-live="polite"></div>
+                <p id="chatNotice" class="notice" role="status"></p>
+                <form id="messageForm">
+                    <label class="upload" for="imageInput">Image<input id="imageInput" type="file" accept="image/png,image/jpeg" aria-label="Upload image" disabled></label>
+                    <input id="messageInput" placeholder="Type a message..." maxlength="4096" aria-label="Message" autocomplete="off" disabled>
+                    <button id="sendButton" type="submit" disabled>Send</button>
+                </form>
+            </section>
+            <aside class="sidebar users">
+                <h2>Online <span id="userCount">0</span></h2>
+                <ul id="userList"></ul>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

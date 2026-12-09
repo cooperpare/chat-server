@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #1e2128;
+    color: #edf0f5;
+    min-height: 100vh;
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: 22px; }
+h2 { font-size: 16px; }
+input, button, .upload {
+    font: inherit;
+    padding: 11px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+}
+input { min-width: 0; background: #1e2128; color: #edf0f5; border-color: #454b57; }
+button, .upload { background: #5865f2; color: white; cursor: pointer; }
+button:hover:not(:disabled), .upload:hover { background: #4752c4; }
+button:disabled, input:disabled { opacity: 0.5; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, .upload:focus-within { outline: 2px solid #aeb7ff; outline-offset: 2px; }
+form { display: flex; gap: 8px; }
+form input { flex: 1; width: 100%; }
+.muted { color: #aeb5c3; }
+.notice { min-height: 20px; font-size: 13px; overflow-wrap: anywhere; }
+.login-card {
+    width: min(420px, calc(100% - 32px));
+    margin: 0 auto;
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: #2b3039;
+    border: 1px solid #454b57;
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    display: grid;
+    gap: 18px;
+}
+#chat { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; background: #20232b; border-bottom: 1px solid #454b57; }
+.account { display: flex; align-items: center; gap: 16px; font-size: 14px; overflow-wrap: anywhere; }
+.layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px minmax(0, 1fr) 220px; }
+.sidebar { background: #292d36; padding: 20px 14px; min-height: 0; overflow: auto; }
+.sidebar h2 { margin-bottom: 14px; color: #aeb5c3; }
+ul { list-style: none; padding: 0; margin: 0 0 18px; }
+#roomList { display: grid; gap: 5px; }
+.room-button { width: 100%; text-align: left; background: transparent; color: #d5d9e2; overflow-wrap: anywhere; }
+.room-button:hover:not(:disabled) { background: #3a404b; }
+.room-button.active { background: #414b71; color: white; }
+#userList li { padding: 8px 4px; overflow-wrap: anywhere; }
+#userList li::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: 9px; }
+.conversation { background: #343943; display: flex; flex-direction: column; min-height: 0; min-width: 0; padding: 20px; gap: 12px; }
+#roomTitle { padding-bottom: 14px; border-bottom: 1px solid #505660; overflow-wrap: anywhere; }
+#messages { flex: 1; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.message { display: grid; gap: 5px; overflow-wrap: anywhere; flex-shrink: 0; }
+.message strong { font-size: 13px; color: #aeb7ff; }
+.message.own strong { color: #86efac; }
+.message p { white-space: pre-wrap; line-height: 1.45; }
+.message img { max-width: min(100%, 440px); max-height: 380px; object-fit: contain; object-position: left; border-radius: 6px; }
+.upload { display: inline-flex; align-items: center; background: #454b57; position: relative; overflow: hidden; }
+.upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upload:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+@media (max-width: 850px) {
+    .layout { grid-template-columns: 180px minmax(0, 1fr) 150px; }
+    .sidebar, .conversation { padding: 12px; }
+    #roomForm { flex-wrap: wrap; }
+    #roomForm input { flex-basis: 100%; }
+}
+@media (max-width: 620px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 115px; grid-template-rows: minmax(90px, 25%) minmax(0, 1fr); }
+    .rooms { grid-column: 1; grid-row: 1; }
+    .users { grid-column: 2; grid-row: 1; }
+    .conversation { grid-column: 1 / -1; grid-row: 2; }
+    #roomList { display: flex; flex-wrap: wrap; margin-bottom: 8px; }
+    #roomForm { flex-wrap: nowrap; }
+    #roomForm input { flex-basis: 0; }
+    header { padding: 12px; }
+    .account { flex-direction: column; align-items: flex-end; gap: 4px; }
+}
