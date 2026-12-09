@@ -19,7 +19,7 @@ IXWebSocket is included in the `IXWebSocket/` directory and is built along with 
 
 ### 1. Install MSYS2
 
-Download and install MSYS2 from https://www.msys2.org/.
+Download and install MSYS2 from [https://www.msys2.org/](https://www.msys2.org/).
 
 Use the default installation directory, `C:\msys64`, because the provided batch files use this location. If a different installation directory is used, update the MSYS2 paths in `build.bat` and `start.bat` accordingly.
 
@@ -29,7 +29,15 @@ Open the **MSYS2 UCRT64** terminal from the Windows Start menu and run:
 pacman -Syu
 ```
 
-If prompted to close the terminal during the update, reopen the UCRT64 terminal and run the command again to finish updating.
+Accept the update prompts. If prompted to close the terminal during the update, allow it to close, reopen the UCRT64 terminal, and run the command again.
+
+Repeat `pacman -Syu` until the terminal reports:
+
+```text
+there is nothing to do
+```
+
+**Do not proceed to Step 2 until all updates have been completed.** MSYS2 requires full system upgrades, and installing packages on a partially updated system may cause dependency conflicts.
 
 ### 2. Install the required packages
 
@@ -41,9 +49,21 @@ pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w
 
 Accept the installation prompts. This installs the C/C++ compiler, CMake, Ninja, zlib, and their dependencies.
 
+If the installation fails due to conflicting GCC libraries or unsatisfied dependencies, return to Step 1 and ensure that MSYS2 is fully updated. Do not force-remove packages or bypass dependency checks.
+
+After installation, verify that the development tools are installed correctly by running:
+
+```bash
+g++ --version
+cmake --version
+ninja --version
+```
+
+Each command should display its corresponding software version.
+
 ### 3. Build the application
 
-Extract the submission ZIP. Ensure the `IXWebSocket/` and `frontend/` directories are present alongside `CMakeLists.txt`.
+Extract the ZIP. Ensure the `IXWebSocket/` and `frontend/` directories are present alongside `CMakeLists.txt`.
 
 Open PowerShell in the extracted project directory and run:
 
@@ -88,7 +108,7 @@ The client uses HTML for structure, CSS for styling, and JavaScript for handling
 
 ## Project Files
 
-| File or directory | Purpose |
+| **File or directory** | **Purpose** |
 | --- | --- |
 | `main.cpp` | Server initialization and shutdown |
 | `server.cpp`, `server.h` | Connection events, request handlers, validation, and broadcasting |
@@ -103,9 +123,10 @@ The client uses HTML for structure, CSS for styling, and JavaScript for handling
 
 ## Limitations and Troubleshooting
 
-- The supplied configuration is intended for local use on one Windows computer. Multiple browser tabs can act as separate clients. Remote computers require additional network configuration.
+- The supplied configuration is intended for local use on one Windows computer. Multiple browser tabs can act as separate clients.
 - User sessions, rooms, and message history are stored in memory and are lost when the server stops. There are no required data files.
-- Usernames are session-based, not authenticated accounts. TLS is disabled. This is a classroom demonstration, not a production-ready public chat service.
+- Usernames are session-based and do not require authentication. TLS encryption is disabled as the application is intended for local use.
+- If MSYS2 reports conflicting packages or unsatisfied dependencies during installation, run `pacman -Syu` in the UCRT64 terminal until all updates have been completed. Then retry the package installation command. If the system update itself fails, refer to the official MSYS2 update documentation linked below.
 - If the compiler is not found, verify that MSYS2 was installed at `C:\msys64` and that the UCRT64 packages were installed.
 - If a build fails after moving the project, delete its generated `build/` directory and run `build.bat` again.
 - If the server cannot start, ensure another process is not already using port 8080.
@@ -113,7 +134,7 @@ The client uses HTML for structure, CSS for styling, and JavaScript for handling
 
 ## References
 
-- IXWebSocket: https://github.com/machinezone/IXWebSocket
-- IXWebSocket documentation: https://machinezone.github.io/IXWebSocket/usage/
-- MSYS2 installation and updates: https://www.msys2.org/ and https://www.msys2.org/docs/updating/
-- CMake: https://cmake.org/
+- IXWebSocket: [https://github.com/machinezone/IXWebSocket](https://github.com/machinezone/IXWebSocket)
+- IXWebSocket documentation: [https://machinezone.github.io/IXWebSocket/usage/](https://machinezone.github.io/IXWebSocket/usage/)
+- MSYS2 installation and updates: [https://www.msys2.org/](https://www.msys2.org/) and [https://www.msys2.org/docs/updating/](https://www.msys2.org/docs/updating/)
+- CMake: [https://cmake.org/](https://cmake.org/)
