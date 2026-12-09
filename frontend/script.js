@@ -33,6 +33,33 @@ let busy = false;
 let refreshing = false;
 let imageURLs = [];
 
+const sessionKey = "chatServerSession";
+
+function readSession()
+{
+    try
+    {
+        return JSON.parse(sessionStorage.getItem(sessionKey)) || {};
+    }
+    catch(error)
+    {
+        return {};
+    }
+}
+
+function saveSession(name, room)
+{
+    try
+    {
+        sessionStorage.setItem(sessionKey, JSON.stringify({username: name, room}));
+    }
+    catch(error)
+    {
+        // Browser storage may be unavailable; normal chat still works.
+        console.warn("Unable to save chat session.", error);
+    }
+}
+
 function showNotice(message, error = false)
 {
     const element = username ? get("chatNotice") : get("response");
@@ -239,7 +266,52 @@ function displayMessage(opcode, payload)
 socket.onopen = () =>
 {
     setConnectionStatus("Connected", true);
-    updateControls();
+    const saved = readSession();
+
+    if(typeof saved.username === "string" && saved.username)
+    {
+        get("usernameInput").value = saved.username;
+        runAction(async () =>
+        {
+            showNotice("Restoring session...");
+
+            // The previous connection may still be closing after a refresh.
+            for(let attempt = 0; ; attempt++)
+            {
+                try
+                {
+                    await login(saved.username, saved.room || "");
+                    break;
+                }
+                catch(error)
+                {
+                    if(attempt >= 3 || !/username already taken/i.test(error.message))
+                        throw error;
+
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                }
+            }
+
+            if(typeof saved.room === "string" && saved.room)
+            {
+                try
+                {
+                    await enterRoom(saved.room);
+                }
+                catch(error)
+                {
+                    // A room may no longer exist after a server restart.
+                    if(/room does not exist/i.test(error.message))
+                        saveSession(username, "");
+                    showNotice("Could not restore room: " + error.message, true);
+                }
+            }
+        }, true);
+    }
+    else
+    {
+        updateControls();
+    }
 };
 
 socket.onclose = () =>
@@ -314,18 +386,21 @@ async function runAction(action, refresh = false)
         await refreshLists();
 }
 
+async function login(name, savedRoom = "")
+{
+    await request(RequestType.SetUsername, name);
+    username = name;
+    saveSession(username, savedRoom);
+    get("displayName").textContent = username;
+    get("login").hidden = true;
+    get("chat").hidden = false;
+}
+
 get("usernameForm").addEventListener("submit", event =>
 {
     event.preventDefault();
     const name = get("usernameInput").value;
-    runAction(async () =>
-    {
-        await request(RequestType.SetUsername, name);
-        username = name;
-        get("displayName").textContent = username;
-        get("login").hidden = true;
-        get("chat").hidden = false;
-    }, true);
+    runAction(() => login(name), true);
 });
 
 get("roomForm").addEventListener("submit", event =>
@@ -340,22 +415,25 @@ get("roomForm").addEventListener("submit", event =>
     }, true);
 });
 
+async function enterRoom(room)
+{
+    const history = await request(RequestType.JoinRoom, room);
+    currentRoom = room;
+    saveSession(username, currentRoom);
+    get("roomTitle").textContent = "# " + currentRoom;
+    clearMessages();
+    for(const message of history)
+        displayMessage(message[0], message.subarray(1));
+    renderRooms();
+    showNotice("");
+}
+
 function joinRoom(room)
 {
     if(room.toLowerCase() === currentRoom.toLowerCase())
         return;
 
-    runAction(async () =>
-    {
-        const history = await request(RequestType.JoinRoom, room);
-        currentRoom = room;
-        get("roomTitle").textContent = "# " + currentRoom;
-        clearMessages();
-        for(const message of history)
-            displayMessage(message[0], message.subarray(1));
-        renderRooms();
-        showNotice("");
-    });
+    runAction(() => enterRoom(room));
 }
 
 get("messageForm").addEventListener("submit", event =>
