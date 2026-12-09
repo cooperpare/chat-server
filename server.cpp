@@ -192,11 +192,7 @@ void handleRequest(const std::string& id, RequestType opcode, const std::string&
 
                     if(it != userData.end()) // ensure the id actually exists before accessing it
                     {
-                        if(it->second.getUserName() != "")
-                            responsePayload = "Username changed.";
-                        else
-                            responsePayload = "Username set.";
-
+                        responsePayload = "Username set.";
                         it->second.setUserName(payload);
                         response = ResponseType::Success;
 
