@@ -55,7 +55,6 @@ function saveSession(name, room)
     }
     catch(error)
     {
-        // Browser storage may be unavailable; normal chat still works.
         console.warn("Unable to save chat session.", error);
     }
 }
@@ -98,7 +97,6 @@ function sendRequest(opcode, payload = "")
     socket.send(packet);
 }
 
-// Only one request is outstanding because success/error packets have no request ID.
 function request(opcode, payload, expected = ResponseType.Success)
 {
     if(socket.readyState !== WebSocket.OPEN || pending)
@@ -300,7 +298,6 @@ socket.onopen = () =>
                 }
                 catch(error)
                 {
-                    // A room may no longer exist after a server restart.
                     if(/room does not exist/i.test(error.message))
                         saveSession(username, "");
                     showNotice("Could not restore room: " + error.message, true);
