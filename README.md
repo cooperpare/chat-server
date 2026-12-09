@@ -43,7 +43,7 @@ Accept the installation prompts. This installs the C/C++ compiler, CMake, Ninja,
 
 ### 3. Build the application
 
-Extract the submission ZIP. Ensure the `IXWebSocket/` and `frontend/` directories are present alongside `CMakeLists.txt`.
+Extract the ZIP. Ensure the `IXWebSocket/` and `frontend/` directories are present alongside `CMakeLists.txt`.
 
 Open PowerShell in the extracted project directory and run:
 
